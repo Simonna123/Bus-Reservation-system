@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Reservations</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f0f0f0; /* Light grey background */
+            font-family: Arial, sans-serif; /* Modern font */
+            color: #333; /* Dark grey text color */
+        }
+        .header {
+            background-color: #6f42c1; /* Purple header */
+            color: white; /* White text */
+            border-radius: 10px 10px 0 0; /* Rounded corners on top */
+            padding: 20px; /* Padding for header */
+            text-align: center; /* Center header text */
+            margin-top: 50px; /* Space from top */
+        }
+        h1 {
+            margin-bottom: 20px; /* Margin below heading */
+        }
+        .table-container {
+            max-width: 800px; /* Max width for table container */
+            margin: 20px auto; /* Center the container */
+            padding: 20px; /* Padding for table container */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            border-radius: 10px; /* Rounded corners */
+        }
+        table {
+            width: 100%; /* Full table width */
+            border-collapse: collapse; /* Remove gaps between cells */
+        }
+        th, td {
+            border: 1px solid #d3d3d3; /* Light grey border */
+            padding: 10px; /* Cell padding */
+            text-align: center; /* Centered text in cells */
+        }
+        th {
+            background-color: #6f42c1; /* Purple header background */
+            color: white; /* White text in header */
+        }
+        button {
+            background-color: #6f42c1; /* Purple button */
+            color: white; /* White text */
+            border: none; /* No border */
+            padding: 5px 10px; /* Button padding */
+            border-radius: 5px; /* Rounded corners for button */
+            cursor: pointer; /* Pointer cursor on hover */
+        }
+        button:hover {
+            background-color: #5a329e; /* Darker purple on hover */
+        }
+        p {
+            text-align: center; /* Centered text for messages */
+            color: #6c757d; /* Grey color */
+        }
+        .back-button {
+            display: block; /* Block display for full width */
+            width: 200px; /* Fixed width */
+            margin: 20px auto; /* Center the button */
+            text-align: center; /* Center text */
+            background-color: #6c757d; /* Grey button */
+            color: white; /* White text */
+            padding: 10px; /* Padding */
+            border-radius: 5px; /* Rounded corners */
+            text-decoration: none; /* Remove underline */
+        }
+        .back-button:hover {
+            background-color: #5a6268; /* Darker grey on hover */
+        }
+    </style>
+    <script>
+        function confirmDelete() {
+            return confirm("Are you sure you want to delete this reservation?");
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <h1>Your Reservations</h1>
+    </div>
+
+    <div class="table-container">
+        {% if reservations %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Bus Number</th>
+                    <th>Destination</th>
+                    <th>Time</th>
+                    <th>Reservation Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reservation in reservations %}
+                <tr>
+                    <td>{{ reservation.bus_number }}</td>
+                    <td>{{ reservation.destination }}</td>
+                    <td>{{ reservation.time }}</td>
+                    <td>{{ reservation.reservation_name }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_reservation') }}" method="POST" onsubmit="return confirmDelete();">
+                            <input type="hidden" name="reservation_id" value="{{ reservation.id }}">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No reservations found.</p>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('user_dashboard') }}" class="back-button">Back to Dashboard</a>
+</body>
+</html>

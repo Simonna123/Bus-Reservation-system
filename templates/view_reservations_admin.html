@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Reservations</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light grey background */
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background-color: #6f42c1; /* Purple container for header */
+            color: white; /* White text */
+            border-radius: 10px 10px 0 0; /* Rounded corners only on the top */
+            padding: 20px; /* Padding for the header */
+            margin-top: 50px; /* Space from the top */
+            text-align: center; /* Center the header text */
+        }
+        h1 {
+            margin-bottom: 20px; /* Space below the heading */
+        }
+        .table-container {
+            margin: 20px auto; /* Center the container */
+            max-width: 800px; /* Maximum width for the table */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            border-radius: 10px; /* Rounded corners for the table */
+            overflow: hidden; /* Ensures rounded corners effect */
+        }
+        table {
+            width: 100%; /* Full width for the table */
+            background-color: transparent; /* Remove background color */
+        }
+        thead {
+            background-color: #6f42c1; /* Purple header background */
+            color: white; /* White text */
+        }
+        .no-reservation {
+            text-align: center; /* Centered text */
+            font-style: italic; /* Italic text for emphasis */
+            color: #6c757d; /* Grey color */
+        }
+        .footer {
+            text-align: center; /* Centered footer text */
+            margin-top: 20px; /* Space above footer */
+        }
+        .btn-primary {
+            background-color: #6f42c1; /* Purple for button */
+            border-color: #6f42c1; /* Match border with background */
+        }
+        .btn-primary:hover {
+            background-color: #5a3298; /* Darker purple on hover */
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>All Reservations</h1>
+        <p>Total Reservations: {{ reservations|length }}</p> <!-- Display total count -->
+    </div>
+
+    <div class="table-container">
+        <table class="table table-bordered mt-4">
+            <thead>
+                <tr>
+                    <th>Reservation Name</th>
+                    <th>Bus ID</th>
+                    <th>User ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if reservations %}
+                    {% for reservation in reservations %}
+                    <tr>
+                        <td>{{ reservation.reservation_name }}</td>
+                        <td>{{ reservation.bus_id }}</td>
+                        <td>{{ reservation.user_id }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="no-reservation">No reservations found.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="footer">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</body>
+</html>
+
+
+
+
+

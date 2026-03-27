@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Reservations</title>
+    <!-- Include Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #D3D3D3; /* Light Grey Background for the whole screen */
+        }
+        .card {
+            background-color: white; /* White Background for the card */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <!-- Header with dark purple background -->
+        <div class="card-header" style="background-color: #4B0082; color: white; text-align: center;">
+            <h2 class="mb-0">View Reservations</h2>
+        </div>
+        
+        <div class="card-body">
+            <div class="table-responsive">
+                <!-- Table with white background -->
+                <table class="table table-bordered table-hover">
+                    <thead style="background-color: #D3D3D3;">
+                        <tr>
+                            <th scope="col">Reservation ID</th>
+                            <th scope="col">Reservation Name</th>
+                            <th scope="col">Bus Number</th>
+                            <th scope="col">Destination</th>
+                            <th scope="col">Time</th>
+                            <th scope="col">Username</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if reservations %}
+                            {% for reservation in reservations %}
+                                <tr style="background-color: #F5F5F5;">
+                                    <td style="color: black;" class="fw-bold">{{ reservation[0] }}</td>
+                                    <td style="color: black;">{{ reservation[1] }}</td>
+                                    <td style="color: black;">{{ reservation[2] }}</td>
+                                    <td style="color: #6A5ACD;">{{ reservation[3] }}</td> <!-- Light Purple -->
+                                    <td style="color: #4B0082;">{{ reservation[4] }}</td> <!-- Dark Purple -->
+                                    <td style="color: black;">{{ reservation[5] }}</td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: gray;">No reservations found.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Footer with dark purple background -->
+        <div class="card-footer" style="background-color: #4B0082; color: white; text-align: center;">
+            <p class="mb-0">Thank you for managing the reservations!</p>
+        </div>
+        <div class="button-container" style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<!-- Include Bootstrap JS for interactivity -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give Feedback</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #D3D3D3; /* Light Grey Background */
+        }
+        .container {
+            background-color: white; /* White background for the container */
+            border-radius: 10px; /* Rounded corners */
+            padding: 20px; /* Padding inside the container */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow effect */
+        }
+        .btn-primary {
+            background-color: #6A5ACD; /* Light Purple */
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #4B0082; /* Dark Purple on hover */
+        }
+        .btn-secondary {
+            border: none;
+            background-color: #808080; /* Grey for secondary button */
+        }
+        .btn-secondary:hover {
+            opacity: 0.8;
+        }
+        .alert {
+            margin-top: 15px; /* Space above alerts */
+        }
+        .form-group label {
+            color: #6A5ACD; /* Light Purple for label */
+        }
+        .form-control {
+            border: 2px solid #6A5ACD; /* Purple border for input */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-5">
+        <h2 class="text-center" style="color: #4B0082;">Give Your Feedback</h2>
+
+        <!-- Flash message handling -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="alert alert-dismissible fade show" role="alert">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+              {% endfor %}
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <!-- Feedback form -->
+        <form method="POST" action="{{ url_for('give_feedback') }}">
+            <div class="form-group">
+                <label for="feedback_text">Your Feedback:</label>
+                <textarea id="feedback_text" name="feedback_text" class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Submit Feedback</button>
+        </form>
+
+        <!-- Back to Dashboard -->
+        <div class="mt-4">
+            <a href="{{ url_for('user_dashboard') }}" class="btn btn-secondary w-100">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+

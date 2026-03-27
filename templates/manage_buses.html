@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Buses</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #D3D3D3; /* Light Grey Background */
+        }
+        .card-header {
+            background-color: #6f42c1; /* Dark Purple */
+            color: white;
+            text-align: center;
+        }
+        .btn-warning {
+            background-color: #6A5ACD; /* Light Purple for Edit button */
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+        .btn-warning:hover {
+            background-color: #4B0082; /* Dark Purple on hover */
+        }
+        .btn-danger {
+            background-color: #FF6347; /* Tomato Red for Delete button */
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+        .btn-danger:hover {
+            background-color: #DC143C; /* Crimson on hover */
+        }
+        .btn-secondary {
+            background-color: #808080; /* Grey for Back button */
+            border: none;
+            transition: opacity 0.3s ease;
+        }
+        .btn-secondary:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-5">
+        <div class="card shadow-lg">
+            <div class="card-header">
+                <h2>Manage Buses</h2>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bus Number</th>
+                            <th>Destination</th>
+                            <th>Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for bus in buses %}
+                        <tr>
+                            <td>{{ bus.id }}</td>
+                            <td>{{ bus.bus_number }}</td>
+                            <td>{{ bus.destination }}</td>
+                            <td>{{ bus.time }}</td>
+                            <td>
+                                <a href="{{ url_for('edit_bus', bus_id=bus.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                <form action="{{ url_for('delete_bus', bus_id=bus.id) }}" method="POST" style="display:inline;" class="delete-form">
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                                
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="text-center">
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

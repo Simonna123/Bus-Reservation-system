@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Feedback</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light grey background */
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background-color: #6f42c1; /* Purple header */
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            margin-top: 20px; /* Space above heading */
+        }
+        .table {
+            background-color: white; /* White table background */
+            border-radius: 8px; /* Rounded corners for the table */
+            overflow: hidden; /* Rounded corners effect */
+        }
+        .table th {
+            background-color: #6f42c1; /* Purple header */
+            color: white; /* White text for header */
+        }
+        .btn-danger {
+            background-color: #6c757d; /* Grey for delete button */
+            border-color: #6c757d; /* Match border with background */
+        }
+        .btn-danger:hover {
+            background-color: #5a6268; /* Darker grey on hover */
+        }
+        .button-container {
+            text-align: center; /* Center buttons */
+            margin-top: 20px; /* Space above buttons */
+        }
+        .btn-secondary {
+            background-color: #6f42c1; /* Purple for back button */
+            border-color: #6f42c1; /* Match border with background */
+        }
+        .btn-secondary:hover {
+            background-color: #5a3298; /* Darker purple on hover */
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="header">
+            <h1>User Feedback</h1>
+        </div>
+        <p class="text-center">Total Feedback Entries: {{ feedbacks|length }}</p> <!-- Display total count -->
+        <div class="table-responsive">
+            <table class="table table-bordered mt-4">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Feedback</th>
+                        <th>User ID</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if feedbacks %}
+                        {% for feedback in feedbacks %}
+                        <tr>
+                            <td>{{ feedback.id }}</td>
+                            <td>{{ feedback.content }}</td>
+                            <td>{{ feedback.user_id }}</td>
+                            <td>
+                                <form action="{{ url_for('view_feedback') }}" method="POST" style="display:inline;">
+                                    <input type="hidden" name="feedback_id" value="{{ feedback.id }}">
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center">No feedback available.</td> <!-- Empty state message -->
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+        <div class="button-container">
+            <a href="{{ url_for('user_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Reservation</title>
+    <!-- Include Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light Grey Background */
+            font-family: Arial, sans-serif;
+        }
+        .card {
+            background-color: white; /* White Background for the card */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .card-header, .card-footer {
+            background-color: #6f42c1; /* Dark Purple */
+            color: white;
+            text-align: center;
+            border-radius: 10px 10px 0 0; /* Rounded top corners */
+        }
+        .form-control, select {
+            border: 2px solid #6f42c1; /* Dark Purple border */
+        }
+        .btn-primary {
+            background-color: #6f42c1; /* Dark Purple Button */
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #5a3298; /* Darker Purple Hover */
+        }
+        .btn-secondary {
+            background-color: #d3d3d3; /* Light Grey Button */
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #6f42c1; /* Dark Purple on hover */
+            color: white; /* White text on hover */
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+        .fa {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <!-- Header -->
+        <div class="card-header">
+            <h1><i class="fas fa-ticket-alt"></i> Add Reservation</h1>
+        </div>
+
+        <!-- Form Body -->
+        <div class="card-body">
+            <form method="POST">
+                <div class="form-group">
+                    <label for="bus_id">Select Bus:</label>
+                    <select class="form-control" name="bus_id" id="bus_id" required>
+                        {% for bus in buses %}
+                            <!-- Display bus number, destination, and time in the dropdown -->
+                            <option value="{{ bus[0] }}">{{ bus[1] }} - {{ bus[2] }} - {{ bus[3] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group mt-3">
+                    <label for="reservation_name">Reservation Name:</label>
+                    <input type="text" class="form-control" name="reservation_name" id="reservation_name" required>
+                </div>
+
+                <div class="mt-4">
+                    <input type="submit" class="btn btn-primary" value="Add Reservation">
+                    <a href="{{ url_for('user_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </form>
+        </div>
+
+    
+    </div>
+</div>
+
+<!-- Include Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+

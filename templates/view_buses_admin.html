@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Buses</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light grey background */
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background-color: #6f42c1; /* Purple header */
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            max-width: 800px; /* Wider container */
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            margin-bottom: 20px; /* Space below heading */
+        }
+        .table {
+            background-color: white; /* White table background */
+            border-radius: 8px; /* Rounded corners for the table */
+            overflow: hidden; /* Rounded corners effect */
+        }
+        .table th {
+            background-color: #6f42c1; /* Purple header */
+            color: white; /* White text for header */
+        }
+        .btn-secondary {
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+        .btn-secondary:hover {
+            color: white;
+            background-color: #6f42c1; /* Purple on hover */
+        }
+        .btn-danger {
+            background-color: #d63384; /* Light pink for logout */
+            border-color: #d63384; /* Match border with background */
+        }
+        .btn-danger:hover {
+            background-color: #c82333; /* Darker pink on hover */
+        }
+        .button-container {
+            text-align: center; /* Center buttons */
+            margin-top: 20px; /* Space above buttons */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-bus-alt"></i> View Buses</h1>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered mt-4">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Bus Number</th>
+                        <th>Destination</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bus in buses %}
+                    <tr>
+                        <td>{{ bus.id }}</td>
+                        <td>{{ bus.bus_number }}</td>
+                        <td>{{ bus.destination }}</td>
+                        <td>{{ bus.time }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="button-container">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</body>
+</html>
+
